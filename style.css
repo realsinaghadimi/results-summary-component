@@ -116,19 +116,31 @@
         }
     }
 
-    .result-summary {
+    .results-summary {
         --padding: 2.5rem;
         --border-radius: 2rem;
 
         max-width: 46rem;
         display: grid;
 
-        @media (min-width: 600px) {
+        @media (min-width: 37.5rem) {
             margin-inline: 1rem;
             grid-template-columns: 1fr 1fr;
             border-radius: var(--border-radius);
             overflow: hidden;
             box-shadow: 0.5rem 1rem 3rem hsl(var(--clr-neutral-hsl-700), 0.2);
+        }
+    }
+
+    .results {
+        color: hsl(var(--clr-neutral-hsl-100), 0.7);
+        text-align: center;
+        padding: var(--padding) calc(var(--padding) * 1.5);
+        background: var(--gradient-primary);
+        border-radius: 0 0 var(--border-radius) var(--border-radius);
+
+        @media (min-width: 37.5rem) {
+            border-radius: var(--border-radius);
         }
     }
 }
