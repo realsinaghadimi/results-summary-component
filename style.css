@@ -1,58 +1,74 @@
-@font-face {
-    font-family: "HankenGrotesk";
-    font-display: swap;
-    font-weight: 100 900;
-    src: url("assets/fonts/HankenGrotesk-VariableFont_wght.ttf")
-        format("truetype");
-}
+@layer base {
+    @font-face {
+        font-family: "HankenGrotesk";
+        font-display: swap;
+        font-weight: 100 900;
+        src: url("assets/fonts/HankenGrotesk-VariableFont_wght.ttf")
+            format("truetype");
+    }
 
-:root {
-    --clr-primary-hsl-400: 252, 100%, 67%;
-    --clr-primary-hsl-500: 256, 72%, 46%;
-    --clr-secondary-hsl-400: 241, 81%, 54%;
-    --clr-secondary-hsl-500: 241, 72%, 46%;
+    :root {
+        --clr-primary-hsl-400: 252, 100%, 67%;
+        --clr-primary-hsl-500: 256, 72%, 46%;
+        --clr-secondary-hsl-400: 241, 81%, 54%;
+        --clr-secondary-hsl-500: 241, 72%, 46%;
 
-    --clr-neutral-hsl-100: 0, 0%, 100%;
-    --clr-neutral-hsl-200: 221, 100%, 96%;
-    --clr-neutral-hsl-300: 241, 100%, 89%;
-    --clr-neutral-hsl-700: 224, 30%, 27%;
+        --clr-neutral-hsl-100: 0, 0%, 100%;
+        --clr-neutral-hsl-200: 221, 100%, 96%;
+        --clr-neutral-hsl-300: 241, 100%, 89%;
+        --clr-neutral-hsl-700: 224, 30%, 27%;
 
-    --clr-neutral-100: hsl(var(--clr-neutral-hsl-100));
-    --clr-neutral-200: hsl(var(--clr-neutral-hsl-200));
-    --clr-neutral-300: hsl(var(--clr-neutral-hsl-300));
-    --clr-neutral-700: hsl(var(--clr-neutral-hsl-700));
+        --clr-neutral-100: hsl(var(--clr-neutral-hsl-100));
+        --clr-neutral-200: hsl(var(--clr-neutral-hsl-200));
+        --clr-neutral-300: hsl(var(--clr-neutral-hsl-300));
+        --clr-neutral-700: hsl(var(--clr-neutral-hsl-700));
 
-    --clr-primary-400: hsl(var(--clr-primary-hsl-400));
-    --clr-primary-500: hsla(var(--clr-primary-hsl-500));
-    --clr-secondary-400: hsl(var(--clr-secondary-hsl-400));
+        --clr-primary-400: hsl(var(--clr-primary-hsl-400));
+        --clr-primary-500: hsla(var(--clr-primary-hsl-500));
+        --clr-secondary-400: hsl(var(--clr-secondary-hsl-400));
 
-    --gradient-primary: linear-gradient(
-        var(--clr-primary-400),
-        var(--clr-secondary-400)
-    );
+        --gradient-primary: linear-gradient(
+            var(--clr-primary-400),
+            var(--clr-secondary-400)
+        );
 
-    --gradient-to-transparent: linear-gradient(
-        var(--clr-primary-500),
-        hsl(var(--clr-secondary-hsl-500), 0)
-    );
+        --gradient-to-transparent: linear-gradient(
+            var(--clr-primary-500),
+            hsl(var(--clr-secondary-hsl-500), 0)
+        );
 
-    --clr-accent-1: 0, 100%, 67%;
-    --clr-accent-2: 39, 100%, 56%;
-    --clr-accent-3: 166, 100%, 37%;
-    --clr-accent-4: 234, 85%, 45%;
+        --clr-accent-1: 0, 100%, 67%;
+        --clr-accent-2: 39, 100%, 56%;
+        --clr-accent-3: 166, 100%, 37%;
+        --clr-accent-4: 234, 85%, 45%;
 
-    --font-family-default: "HankenGrotesk", sans-serif;
+        --font-family-default: "HankenGrotesk", sans-serif;
 
-    --fw-regular: 500;
-    --fw-bold: 700;
-    --fw-black: 800;
+        --fw-regular: 500;
+        --fw-bold: 700;
+        --fw-black: 800;
 
-    --fs-400: 1.125rem;
-    --fs-500: 1.25rem;
-    --fs-600: 1.5rem;
-    --fs-700: 1.75rem;
-    --fs-800: 2rem;
-    --fs-900: 5rem;
+        /* Fluid Type System */
+
+        /* Fonts */
+
+        --step--2: clamp(0.7035rem, 0.8086rem + -0.1168vw, 0.7813rem);
+        --step--1: clamp(0.9375rem, 0.9374rem + 0.0004vw, 0.9377rem);
+        --step-0: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+        --step-1: clamp(1.35rem, 1.2386rem + 0.4751vw, 1.6663rem);
+        --step-2: clamp(1.62rem, 1.4083rem + 0.9031vw, 2.2211rem);
+        --step-3: clamp(1.944rem, 1.586rem + 1.5275vw, 2.9607rem);
+        --step-4: clamp(2.3328rem, 1.7645rem + 2.4246vw, 3.9467rem);
+        --step-5: clamp(2.7994rem, 1.9326rem + 3.6981vw, 5.2609rem);
+
+        /* Spaces */
+
+        --space-2xs: clamp(0.5625rem, 0.5405rem + 0.0939vw, 0.625rem);
+        --space-xs: clamp(0.875rem, 0.853rem + 0.0939vw, 0.9375rem);
+        --space-s: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+        --space-m: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
+        --space-l: clamp(2.25rem, 2.162rem + 0.3756vw, 2.5rem);
+    }
 }
 
 @layer reset {
@@ -191,62 +207,61 @@
     }
 
     .summary {
-      padding: var(--padding);
+        padding: var(--padding);
     }
-    
+
     .summary-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem;
-      border-radius: .5rem;
-      background-color: hsl(var(--item-color), .1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        background-color: hsl(var(--item-color), 0.1);
     }
-    
+
     .summary-item svg {
-      stroke: hsl(var(--item-color));
+        stroke: hsl(var(--item-color));
     }
-    
+
     .summary-item-title {
-      color: hsl(var(--item-color));
-      font-weight: var(--fw-bold);
-    } 
-    
+        color: hsl(var(--item-color));
+        font-weight: var(--fw-bold);
+    }
+
     .summary-item[data-item-type="accent-1"] {
-      --item-color: var(--clr-accent-1);
+        --item-color: var(--clr-accent-1);
     }
     .summary-item[data-item-type="accent-2"] {
-      --item-color: var(--clr-accent-2);
+        --item-color: var(--clr-accent-2);
     }
     .summary-item[data-item-type="accent-3"] {
-      --item-color: var(--clr-accent-3);
+        --item-color: var(--clr-accent-3);
     }
     .summary-item[data-item-type="accent-4"] {
-      --item-color: var(--clr-accent-4);
+        --item-color: var(--clr-accent-4);
     }
-    
+
     .summary-score {
-      font-weight: var(--fw-black);
-      color: hsl(var(--clr-neutral-hsl-700), .5);
+        font-weight: var(--fw-black);
+        color: hsl(var(--clr-neutral-hsl-700), 0.5);
     }
-    
+
     .summary-score span {
-      color: var(--clr-neutral-700);
+        color: var(--clr-neutral-700);
     }
 
     .button {
-      color: var(--clr-neutral-100); 
-      line-height: 1;
-      background: var(--clr-neutral-700);
-      padding: 1rem 2rem;
-      border: 0;
-      border-radius: 100vw;
-      cursor: pointer;
+        color: var(--clr-neutral-100);
+        line-height: 1;
+        background: var(--clr-neutral-700);
+        padding: 1rem 2rem;
+        border: 0;
+        border-radius: 100vw;
+        cursor: pointer;
     }
-    
+
     .button:hover,
     .button:focus-visible {
-      background: var(--gradient-primary);
+        background: var(--gradient-primary);
     }
-    
 }
