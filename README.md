@@ -37,9 +37,9 @@ The page displays a results summary with an overall score of 76 out of 100, a "G
 
 ### Links
 
-- **Live site:** Add your deployed project URL here.
-- **GitHub repository:** Add your repository URL here.
-- **Frontend Mentor challenge:** [Results Summary Component](https://www.frontendmentor.io/challenges/results-summary-component-CE_K6s0maV)
+- **Live site:** [live site](https://fem-results-summary-repo.netlify.app/).
+- **GitHub repository:** [github repository](https://github.com/realsinaghadimi/results-summary-component).
+
 
 ## Features
 
