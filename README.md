@@ -1,110 +1,284 @@
-# Frontend Mentor - Results summary component
+# Frontend Mentor - Results Summary Component
 
-![Design preview for the Results summary component coding challenge](./preview.jpg)
+A responsive results summary card built as a solution to the [Frontend Mentor Results Summary Component challenge](https://www.frontendmentor.io/challenges/results-summary-component-CE_K6s0maV).
 
-## Welcome! 👋
+The project presents a test result with an overall score, a rank, a percentile message, and a breakdown of four category scores (Reaction, Memory, Verbal, and Visual) with a continue button. It uses a mobile-first responsive layout and modern CSS features, including custom properties, fluid typography and spacing, cascade layers, CSS nesting, and data-attribute-driven theming.
 
-Thanks for checking out this front-end coding challenge.
+## Table of contents
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- [Overview](#overview)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [Features](#features)
+- [Modern CSS techniques](#modern-css-techniques)
+- [Built with](#built-with)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [What I learned](#what-i-learned)
+- [Continued development](#continued-development)
+- [Useful resources](#useful-resources)
+- [AI collaboration](#ai-collaboration)
+- [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
-**To do this challenge, you need a basic understanding of HTML and CSS.**
+## Overview
 
-## The challenge
+The page displays a results summary with an overall score of 76 out of 100, a "Great" rank, and a message saying the user scored higher than 65% of people who have taken the test. A summary section lists four category scores, each with its own icon and accent color, followed by a "Continue" button. The layout changes from a vertically stacked card on smaller screens to a two-column card on wider screens.
 
-Your challenge is to build out this results summary component and get it looking as close to the design as possible.
+### Screenshots
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+**Desktop**
 
-We provide the data for the results in a local `data.json` file. So you can use that to add the results and total score dynamically if you choose.
+![Desktop preview](./screenshots/desktop-screenshot.jpeg)
 
-Your users should be able to:
+**Mobile**
 
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
-- **Bonus**: Use the local JSON data to dynamically populate the content
+![Mobile preview](./screenshots/mobile-screenshot.jpeg)
 
-### Want some support on the challenge? 
+### Links
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- **Live site:** Add your deployed project URL here.
+- **GitHub repository:** Add your repository URL here.
+- **Frontend Mentor challenge:** [Results Summary Component](https://www.frontendmentor.io/challenges/results-summary-component-CE_K6s0maV)
 
-## Where to find everything
+## Features
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Responsive, mobile-first layout that stacks on small screens and becomes two columns from `37.5rem` (600px) and up.
+- Gradient results panel with a translucent circular score badge.
+- Four color-coded summary items (Reaction, Memory, Verbal, and Visual), each with its own icon, tint, and accent color.
+- Inline SVG icons that inherit their color from the item's accent color.
+- Fluid typography and spacing with CSS `clamp()`.
+- Reusable CSS custom properties for colors, gradients, fonts, font weights, type scale, and spacing.
+- Self-hosted variable font (Hanken Grotesk) with `font-display: swap`.
+- "Continue" button with a gradient hover state and a visible keyboard focus outline.
+- Soft card shadow and rounded corners on larger screens.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## Modern CSS techniques
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+The stylesheet uses modern CSS features to keep the design responsive, consistent, and maintainable.
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+### Fluid typography and spacing
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+CSS `clamp()` defines the type and spacing scales. Values grow or shrink smoothly with the viewport while staying within minimum and maximum limits, so the design needs very few breakpoints.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+```css
+:root {
+    --step-1: clamp(1.35rem, 1.2386rem + 0.4751vw, 1.6663rem);
+    --step-5: clamp(2.7994rem, 1.9326rem + 3.6981vw, 5.2609rem);
 
-## Using AI coding assistants
+    --space-xs: clamp(0.875rem, 0.853rem + 0.0939vw, 0.9375rem);
+    --space-l: clamp(2.25rem, 2.162rem + 0.3756vw, 2.5rem);
+}
+```
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### CSS custom properties and HSL color tokens
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+Colors are stored as raw HSL values (without the `hsl()` wrapper) and then wrapped into ready-to-use tokens. Keeping the raw values makes it easy to add transparency anywhere without defining a second color.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```css
+:root {
+    --clr-neutral-hsl-700: 224, 30%, 27%;
+    --clr-neutral-700: hsl(var(--clr-neutral-hsl-700));
+}
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+.summary-score {
+    color: hsl(var(--clr-neutral-hsl-700), 0.5); /* same color, 50% opacity */
+}
+```
 
-## Building your project
+The `:root` selector contains reusable design tokens for:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- Primary, secondary, and neutral colors.
+- Gradients (`--gradient-primary` and `--gradient-to-transparent`).
+- Accent colors for the four summary categories.
+- Font family and font weights.
+- Fluid type scale (`--step--2` to `--step-5`).
+- Fluid spacing scale (`--space-2xs` to `--space-l`).
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Data attributes for theming
 
-## Deploying your project
+Each summary item sets a single `--item-color` custom property through a `data-item-type` attribute. The background tint, icon stroke, and title color all derive from that one value, so adding a new category only needs a new accent color and one attribute selector.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```html
+<div class="summary-item" data-item-type="accent-1">...</div>
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+```css
+.summary-item {
+    background-color: hsl(var(--item-color), 0.1);
+}
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+.summary-item svg {
+    stroke: hsl(var(--item-color));
+}
 
-## Create a custom `README.md`
+.summary-item[data-item-type="accent-1"] {
+    --item-color: var(--clr-accent-1);
+}
+```
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### CSS cascade layers
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+The stylesheet separates its rules into cascade layers to keep the order of precedence predictable:
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+```css
+@layer base {
+    /* Font face, colors, gradients, type scale, and spacing tokens */
+}
 
-## Submitting your solution
+@layer reset {
+    /* Box sizing, margins, line height, media defaults, and text wrapping */
+}
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+@layer layout {
+    /* Page layout and component styles */
+}
+```
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### CSS nesting and media queries
 
-## Sharing your solution
+Nested rules keep related component styles and responsive behavior together. The card switches to a two-column grid at the desktop breakpoint:
 
-There are multiple places you can share your solution:
+```css
+.results-summary {
+    width: min(100%, 46rem);
+    display: grid;
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+    @media (min-width: 37.5rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: 0.5rem 1rem 3rem hsl(var(--clr-neutral-hsl-700), 0.2);
+    }
+}
+```
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+### Layout utilities
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+Two small utility classes handle most of the spacing in the component:
 
-## Got feedback for us?
+- `.grid-flow` creates a vertical grid stack with a consistent gap. Adding `data-spacing="large"` increases the gap.
+- `.flex-group` aligns an icon and its label in a row with a small gap.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### Other modern CSS details
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+- `aspect-ratio: 1 / 1` with `border-radius: 50%` creates the circular score badge.
+- `width: min(100%, 46rem)` keeps the card fluid on small screens and capped on large ones.
+- `100svh` on the body avoids layout jumps from mobile browser toolbars.
+- Logical properties such as `inline-size`, `block-size`, `min-block-size`, `max-inline-size`, and `margin-inline` describe dimensions in relation to the writing direction.
+- `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs improve line breaking.
+- `:is()` groups selectors in the reset layer without extra specificity.
+- `interpolate-size: allow-keywords` is enabled only for users who have no reduced-motion preference.
 
-**Have fun building!** 🚀
+### Accessibility and interaction
+
+- Semantic structure with `<main>` and a clear heading hierarchy (`h1` for the page title, `h2` for the summary section, and `h3` for each category).
+- `:focus-visible` provides a clear outline for keyboard navigation on the button.
+- The button hover and focus states share the same gradient feedback.
+- Text sizes are set in `rem`-based fluid values so they respect the user's browser font size settings.
+
+## Built with
+
+- Semantic HTML5
+- Modern CSS
+- CSS custom properties
+- CSS cascade layers (`@layer`)
+- CSS nesting
+- CSS logical sizing properties
+- Fluid typography and spacing with `clamp()`
+- CSS Grid
+- Flexbox
+- Inline SVG icons
+- Mobile-first workflow
+- Media queries
+- Self-hosted variable font: Hanken Grotesk
+
+No JavaScript, framework, build tool, or external UI library is required.
+
+## Project structure
+
+The project uses the following structure. The `screenshots/` folder contains the desktop and mobile preview images referenced above:
+
+```text
+results-summary-component/
+├── assets/
+│   ├── fonts/
+│   │   └── HankenGrotesk-VariableFont_wght.ttf
+│   └── images/
+│       └── favicon-32x32.png
+├── screenshots/
+│   ├── desktop-screenshot.jpeg
+│   └── mobile-screenshot.jpeg
+├── index.html
+├── style.css
+└── README.md
+```
+
+## Getting started
+
+No dependencies or build tools are required.
+
+1. Clone your repository:
+
+   ```bash
+   git clone <your-repository-url>
+   ```
+
+2. Move into the project directory:
+
+   ```bash
+   cd results-summary-component
+   ```
+
+3. Open `index.html` in your browser.
+
+   You can also use the Live Server extension in Visual Studio Code to preview the page locally.
+
+## What I learned
+
+- Building a responsive card layout with a mobile-first workflow.
+- Creating fluid typography and spacing scales with `clamp()`.
+- Organizing CSS with cascade layers.
+- Storing colors as raw HSL values so transparency can be applied anywhere.
+- Driving component variants with data attributes and a single custom property.
+- Applying CSS nesting and media queries to component styles.
+- Building layouts with CSS Grid and Flexbox, and creating reusable utilities like `.grid-flow` and `.flex-group`.
+- Styling inline SVG icons with CSS by setting `stroke` from a custom property.
+- Creating gradients, including a gradient that fades to transparent for the score badge.
+- Using `aspect-ratio` and `border-radius` to build a perfect circle.
+- Self-hosting a variable font with `@font-face` and `font-display: swap`.
+- Improving keyboard accessibility with `:focus-visible`.
+
+## Continued development
+
+- Connect the "Continue" button to real navigation or functionality if the project is extended.
+- Generate the score and summary items from data (for example with JavaScript) instead of hardcoding them.
+- Add `aria-hidden="true"` to the decorative SVG icons so screen readers skip them.
+- Review color contrast, especially the semi-transparent text on the gradient panel.
+- Test the layout across more screen sizes and browsers.
+- Review keyboard navigation and screen-reader behavior.
+- Add the live project and repository URLs to the Links section after deployment.
+
+## Useful resources
+
+- [Frontend Mentor - Results Summary Component](https://www.frontendmentor.io/challenges/results-summary-component-CE_K6s0maV) - The original challenge brief.
+- [Utopia](https://utopia.fyi/) - A fluid type and space scale generator, which is the source of the `--step-*` and `--space-*` tokens.
+- [MDN - CSS `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) - Documentation for fluid and bounded values.
+- [MDN - CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties) - A guide to reusable CSS variables.
+- [MDN - CSS cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) - Documentation for organizing the cascade.
+- [MDN - CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting) - A guide to nested style rules.
+- [MDN - CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout) - A guide to grid-based layouts.
+- [MDN - `aspect-ratio`](https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio) - Documentation for sizing elements by ratio.
+- [MDN - `text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap) - Documentation for balanced and pretty text wrapping.
+
+## AI collaboration
+
+Claude was used as a supporting tool for preparing and organizing this project documentation. The results summary page itself is built with HTML and CSS.
+
+## Author
+
+- GitHub: Add your GitHub profile link here.
+
+## Acknowledgments
+
+- [Frontend Mentor](https://www.frontendmentor.io/) for providing the challenge and design brief.
